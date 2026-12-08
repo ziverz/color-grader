@@ -35,3 +35,8 @@ GRAIN, HALATION, VIGNETTE, SHARPEN (video)
 PHOTOS
   Open index.html, set footage to "Normal video (Rec.709)", open a JPEG,
   pick a look, add grain etc, "Save graded photo".
+
+EDIT ONE PART OF A PHOTO (hazy mountains)
+  Pick Brush, Magic select or Gradient, mark the area, then raise Dehaze,
+  lower Highlights and add a little Clarity. "+ New area" edits another part.
+  These edits apply to saved photos, not to saved LUTs.

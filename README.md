@@ -4,6 +4,7 @@ A small color grading tool for travel and mountain footage, built around the Fuj
 
 - Browser app with live before/after preview
 - Exports 3D LUTs (`.cube`) for video and graded JPEGs for photos
+- Selective photo edits with a brush, magic select or gradient (dehaze, highlights, clarity and more)
 - Camera profiles: Fujifilm F-Log, Sony S-Log3, Apple Log, DJI D-Log, Panasonic V-Log, Rec.709
 - Italy and mountain looks, plus a Fusion effect for grain, halation, sharpening and vignette
 

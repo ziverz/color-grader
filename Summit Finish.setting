@@ -1,0 +1,52 @@
+{
+  Tools = ordered() {
+    SummitFinish = GroupOperator {
+      Inputs = ordered() {
+        MainInput1 = InstanceInput { SourceOp = "Sharpen", Source = "Input", },
+        Input1 = InstanceInput { SourceOp = "Sharpen", Source = "Blend", Name = "Sharpen", Default = 0.3, },
+        Input2 = InstanceInput { SourceOp = "Halation", Source = "Blend", Name = "Halation", Default = 0.25, },
+        Input3 = InstanceInput { SourceOp = "Grain", Source = "Blend", Name = "Film Grain", Default = 0.5, },
+        Input4 = InstanceInput { SourceOp = "Vignette", Source = "Blend", Name = "Vignette", Default = 0.5, },
+      },
+      Outputs = {
+        MainOutput1 = InstanceOutput { SourceOp = "Vignette", Source = "Output", },
+      },
+      Tools = ordered() {
+        Sharpen = UnsharpMask {
+          Inputs = {
+            Blend = Input { Value = 0.3, },
+          },
+        },
+        Halation = SoftGlow {
+          Inputs = {
+            Blend = Input { Value = 0.25, },
+            Threshold = Input { Value = 0.75, },
+            Input = Input { SourceOp = "Sharpen", Source = "Output", },
+          },
+        },
+        Grain = FilmGrain {
+          Inputs = {
+            Blend = Input { Value = 0.5, },
+            Input = Input { SourceOp = "Halation", Source = "Output", },
+          },
+        },
+        Edge = EllipseMask {
+          Inputs = {
+            Width = Input { Value = 1.05, },
+            Height = Input { Value = 0.75, },
+            SoftEdge = Input { Value = 0.3, },
+            Invert = Input { Value = 1, },
+          },
+        },
+        Vignette = BrightnessContrast {
+          Inputs = {
+            Blend = Input { Value = 0.5, },
+            Gain = Input { Value = 0.6, },
+            EffectMask = Input { SourceOp = "Edge", Source = "Mask", },
+            Input = Input { SourceOp = "Grain", Source = "Output", },
+          },
+        },
+      },
+    },
+  },
+}

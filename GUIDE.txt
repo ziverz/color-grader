@@ -1,0 +1,37 @@
+SUMMIT GRADE - Fujifilm X-T2 guide
+
+CAMERA: VIDEO (check firmware is 4.00 or newer)
+  Option A, easiest: Film Simulation PRO Neg. Std, Highlight -2, Shadow -2,
+    Sharpness -2, Noise Reduction -4.   In Resolve use folder "Normal Rec709".
+  Option B, more highlight room for snow and sky: F-Log recorded to SD card.
+    In Resolve use folder "Fuji XT2 FLog".
+    F-Log starts at ISO 800, so in daylight you need a strong ND filter
+    (a variable ND reaching about 8 stops).
+  Frame rate 25p with shutter 1/50 (or 30p with 1/60). Lock white balance.
+  Take spare batteries; cold drains them.
+
+CAMERA: PHOTOS
+  Shoot RAW + JPEG. The app opens the JPEGs (not RAF files).
+
+QUICK GRADE
+  Color page > LUTs > ColorGrader > your camera folder > drag a "Summit" look
+  onto a node. Fix exposure and white balance on a node BEFORE it.
+
+SWITCHABLE NODE TREE (build once, ~5 minutes)
+  Serial node 1: your exposure / white balance fix
+  Serial node 2: LUT "Node Tree/1 Camera"   (F-Log footage only)
+  Then Alt+P to add parallel nodes, one per look from "Node Tree/2 Look".
+  After the parallel mixer, a second parallel group, one per stock from
+  "Node Tree/3 Film Print".
+  Ctrl+D turns a node on or off. Keep ONE look and ONE film print on.
+  Then grab a still, and drag it into a PowerGrade album. It is now saved
+  for every project.
+  Do not combine these with the one-click LUTs (that applies the look twice).
+
+GRAIN, HALATION, VIGNETTE, SHARPEN (video)
+  Edit page > Effects > Fusion Effects > ColorGrader > Summit Finish.
+  Drag onto an adjustment clip above your footage. Sliders are in the Inspector.
+
+PHOTOS
+  Open index.html, set footage to "Normal video (Rec.709)", open a JPEG,
+  pick a look, add grain etc, "Save graded photo".
